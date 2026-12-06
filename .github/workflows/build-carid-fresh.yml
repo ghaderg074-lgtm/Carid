@@ -55,8 +55,8 @@ jobs:
         run: |
           set -e
           STORE_PASS="$(openssl rand -hex 24)"
-          KEY_PASS="$(openssl rand -hex 24)"
-          keytool -genkeypair -v -keystore carid-upload-key.jks -alias carid-upload -keyalg RSA -keysize 4096 -validity 10000 -storepass "$STORE_PASS" -keypass "$KEY_PASS" -dname "CN=CarID App, OU=Mobile, O=CarID, L=Unknown, ST=Unknown, C=LB"
+          KEY_PASS="$STORE_PASS"
+          keytool -genkeypair -v -storetype JKS -keystore carid-upload-key.jks -alias carid-upload -keyalg RSA -keysize 4096 -validity 10000 -storepass "$STORE_PASS" -keypass "$KEY_PASS" -dname "CN=CarID App, OU=Mobile, O=CarID, L=Unknown, ST=Unknown, C=LB"
           cat >> android/app/build.gradle <<EOF
 
           android {
