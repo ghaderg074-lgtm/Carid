@@ -4,7 +4,6 @@ on:
   workflow_dispatch:
   push:
     paths:
-      - "CarID_1.4_PWA_Source.zip"
       - ".github/workflows/android-apk.yml"
 
 jobs:
@@ -25,11 +24,16 @@ jobs:
           distribution: temurin
           java-version: "21"
 
-      - name: Unpack CarID web app
+      - name: Download CarID 1.4 web app
         run: |
-          unzip CarID_1.4_PWA_Source.zip
           mkdir -p www
-          cp -R CarID_1_4_PWA/. www/
+          curl -fL "https://splendid-sable-c0d8dc.netlify.app/" -o www/index.html
+          curl -fL "https://splendid-sable-c0d8dc.netlify.app/manifest.webmanifest" -o www/manifest.webmanifest || true
+          curl -fL "https://splendid-sable-c0d8dc.netlify.app/sw.js" -o www/sw.js || true
+          mkdir -p www/icons
+          curl -fL "https://splendid-sable-c0d8dc.netlify.app/icons/icon-192.png" -o www/icons/icon-192.png || true
+          curl -fL "https://splendid-sable-c0d8dc.netlify.app/icons/icon-512.png" -o www/icons/icon-512.png || true
+          test -s www/index.html
 
       - name: Install Capacitor and create Android project
         run: |
@@ -38,7 +42,7 @@ jobs:
           npm install --save-dev @capacitor/cli@7
           cat > capacitor.config.json <<'EOF'
           {
-            "appId": "com.carid.maintenance",
+            "appId": "com.carid.app",
             "appName": "CarID",
             "webDir": "www"
           }
