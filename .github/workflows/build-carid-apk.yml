@@ -47,6 +47,17 @@ jobs:
           npm install
           npx cap add android
           npx cap sync android
+          sudo apt-get update
+          sudo apt-get install -y librsvg2-bin
+          for spec in "mdpi 48" "hdpi 72" "xhdpi 96" "xxhdpi 144" "xxxhdpi 192"; do
+            set -- $spec
+            density="$1"
+            pixels="$2"
+            mkdir -p "android/app/src/main/res/mipmap-$density"
+            rsvg-convert -w "$pixels" -h "$pixels" fresh-app/carid-icon.svg -o "android/app/src/main/res/mipmap-$density/ic_launcher.png"
+            cp "android/app/src/main/res/mipmap-$density/ic_launcher.png" "android/app/src/main/res/mipmap-$density/ic_launcher_round.png"
+          done
+          rm -f android/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml android/app/src/main/res/mipmap-anydpi-v26/ic_launcher_round.xml
           sed -i 's/compileSdkVersion = 35/compileSdkVersion = 36/' android/variables.gradle || true
           sed -i 's/targetSdkVersion = 35/targetSdkVersion = 36/' android/variables.gradle || true
       - name: Build installable APK
