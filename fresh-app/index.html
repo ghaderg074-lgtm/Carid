@@ -68,7 +68,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--cyan)}
 <label>وصف الصورة</label><input id="photoDesc" placeholder="مثال: فاتورة تغيير الزيت">
 <button class="btn" id="addPhoto">حفظ الصورة على الهاتف</button><div id="photoList"></div>
 <p class="muted">الصور والسجلات محفوظة محلياً على هذا الجهاز. لا تحذف بيانات التطبيق قبل أخذ نسخة احتياطية.</p></div></section>
-</main>
+<div class="card" style="text-align:center"><a href="privacy.html" style="color:#42d7ff">سياسة الخصوصية</a><p class="muted">بياناتك محفوظة على هذا الهاتف فقط في الإصدار الحالي.</p><button class="btn alt" id="deleteLocalData">حذف جميع بيانات CarID من هذا الهاتف</button></div></main>
 <script>
 const $=id=>document.getElementById(id),KEY='carid_2_fresh';
 let db;try{db=JSON.parse(localStorage.getItem(KEY))||{cars:[],services:[],costs:[],photos:[]}}catch(e){db={cars:[],services:[],costs:[],photos:[]}}
@@ -100,4 +100,5 @@ $('addService').onclick=()=>{if(!db.cars.length)return alert('أضف سيارة 
 $('addCost').onclick=()=>{if(!db.cars.length)return alert('أضف سيارة أولاً');if(!$('amount').value)return alert('أدخل المبلغ');db.costs.push({id:id(),carId:$('costCar').value,kind:$('costKind').value,amount:$('amount').value,date:$('cdate').value||today,notes:$('cnotes').value});$('amount').value='';$('cnotes').value='';persist();alert('تم حفظ المصروف')};
 $('addPhoto').onclick=()=>{let f=$('photoFile').files[0];if(!f)return alert('اختر صورة أولاً');if(!db.cars.length)return alert('أضف سيارة أولاً');let reader=new FileReader();reader.onload=()=>{db.photos.push({id:id(),carId:$('photoCar').value,desc:$('photoDesc').value,data:reader.result});$('photoFile').value='';$('photoDesc').value='';persist();alert('تم حفظ الصورة')};reader.readAsDataURL(f)};
 render();
+$('deleteLocalData').onclick=()=>{if(confirm('سيتم حذف كل السيارات وسجلات الصيانة والمصاريف والصور نهائياً من هذا الهاتف. هل تريد المتابعة؟')){localStorage.removeItem(KEY);db={cars:[],services:[],costs:[],photos:[]};render();alert('تم حذف بيانات CarID المحلية')}};
 </script></body></html>
