@@ -1,73 +1,103 @@
 <!doctype html>
-<html lang="ar" dir="rtl">
-<head>
+<html lang="ar" dir="rtl"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#102a43"><title>CarID - إدارة سيارتك</title>
+<meta name="theme-color" content="#020b1c"><title>CarID | رفيق سيارتك للصيانة</title>
 <style>
-:root{--bg:#f2f5f8;--ink:#172b4d;--blue:#1261a0;--card:#fff;--muted:#68788a;--line:#e4eaf0}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,sans-serif}
-header{background:#102a43;color:#fff;padding:22px 18px 26px;border-radius:0 0 24px 24px}
-header h1{margin:0 0 6px;font-size:26px}header p{margin:0;color:#d7e5f2;font-size:14px}
-main{max-width:680px;margin:auto;padding:16px}
-nav{display:flex;gap:8px;overflow:auto;margin:0 0 14px}
-nav button,.btn{border:0;border-radius:12px;padding:12px 15px;background:#dce8f2;color:#123;font-weight:bold;white-space:nowrap}
-nav button.active,.btn{background:var(--blue);color:#fff}
-.card{background:var(--card);border-radius:17px;padding:16px;margin:12px 0;box-shadow:0 3px 14px #18334d0d}
-h2{font-size:18px;margin:0 0 14px}label{display:block;font-size:13px;color:var(--muted);margin:10px 0 5px}
-input,select,textarea{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;font:inherit;background:#fff;color:var(--ink)}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.btn{width:100%;margin-top:14px;font-size:15px}
-.stat{background:#edf5fb;border-radius:13px;padding:13px}.stat b{display:block;font-size:22px;color:var(--blue)}
-.item{border-bottom:1px solid var(--line);padding:12px 0}.item:last-child{border:0}.muted{color:var(--muted);font-size:13px}
-.hidden{display:none}.danger{background:#fff0ee;color:#a52a20}.empty{text-align:center;color:var(--muted);padding:18px}
-</style></head>
-<body>
-<header><h1>CarID</h1><p>رفيقك لمتابعة صيانة سيارتك والمحافظة عليها</p></header>
+:root{--bg:#030916;--panel:#0b1830;--panel2:#102542;--cyan:#00c8ff;--blue:#087bff;--white:#f4f8ff;--muted:#a9bad0;--line:#1e3c60}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -10%,#123c71 0,#061329 48%,#020712 100%);color:var(--white);font-family:Arial,sans-serif;min-height:100vh}
+header{padding:24px 18px 18px;text-align:center;border-bottom:1px solid #087bff55}
+.brand{font-size:38px;font-weight:900;letter-spacing:1px;color:#fff;text-shadow:0 0 18px #008cff}.brand span{color:var(--cyan)}
+header p{margin:5px 0 0;color:#d4e8ff;font-size:14px}
+main{max-width:760px;margin:auto;padding:16px}
+.hero{border:1px solid #087bff;border-radius:20px;padding:17px;background:linear-gradient(130deg,#102c50,#061225 65%);box-shadow:0 0 22px #006eff35;margin:5px 0 18px}
+.hero h2{margin:0 0 6px;font-size:20px}.hero p{margin:0;color:var(--muted);font-size:13px}
+nav{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin:15px 0}
+nav button{min-width:0;padding:10px 3px;border:1px solid var(--line);border-radius:13px;background:#0a1930;color:#dcecff;font-size:11px}
+nav button b{display:block;font-size:21px;margin-bottom:5px}nav button.active{border-color:var(--cyan);background:#07345a;box-shadow:0 0 12px #00bfff30;color:#fff}
+.card{background:linear-gradient(145deg,#10213b,#081529);border:1px solid #1b3d64;border-radius:17px;padding:16px;margin:12px 0;box-shadow:0 6px 20px #0005}
+h2{font-size:18px;margin:0 0 13px}.muted{color:var(--muted);font-size:13px}
+label{display:block;color:#b9cce2;font-size:13px;margin:11px 0 5px}
+input,select,textarea{width:100%;padding:12px;border:1px solid #294c70;border-radius:10px;background:#061226;color:#fff;font:inherit;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--cyan)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btn{border:0;border-radius:11px;padding:13px;background:linear-gradient(90deg,#087bff,#00bce9);color:white;font-weight:bold;width:100%;margin-top:13px;font-size:15px}
+.btn.alt{background:#173655;border:1px solid #2c5a80}.btn.del{background:#612a36}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.stat{padding:13px;background:#07172c;border:1px solid #1d4167;border-radius:13px}.stat strong{display:block;font-size:23px;color:var(--cyan);margin-top:5px}
+.item{padding:12px 0;border-bottom:1px solid #1b3452}.item:last-child{border:0}.empty{text-align:center;color:#8da5bf;padding:18px}
+.hidden{display:none!important}.carTile{padding:12px;border:1px solid #1e426a;border-radius:12px;margin:9px 0;background:#07172b}
+.photo{width:100%;margin-top:9px;border-radius:10px}.tabTitle{color:var(--cyan)}
+@media(max-width:390px){nav button{font-size:10px}nav button b{font-size:18px}}
+</style></head><body>
+<header><div class="brand">Car<span>ID</span></div><p>رفيق سيارتك للصيانة</p></header>
 <main>
+<div class="hero"><h2>سيارتك بأمان… وصيانتها بموعدها</h2><p>تابع سياراتك، مواعيدها، مصاريفها وسجل الصيانة من مكان واحد</p></div>
 <nav>
-<button class="active" data-tab="home">الرئيسية</button><button data-tab="car">سيارتي</button><button data-tab="add">إضافة صيانة</button><button data-tab="history">السجل</button>
+<button class="active" data-tab="home"><b>⌂</b>الرئيسية</button>
+<button data-tab="cars"><b>🚘</b>سياراتي</button>
+<button data-tab="service"><b>🔧</b>سجل الصيانة</button>
+<button data-tab="costs"><b>＄</b>المصاريف</button>
+<button data-tab="photos"><b>▧</b>الصور</button>
 </nav>
 <section id="home">
-<div class="card"><h2>ملخص سيارتك</h2><div class="grid">
-<div class="stat"><span class="muted">السيارة</span><b id="carName" style="font-size:17px">غير مضافة</b></div>
-<div class="stat"><span class="muted">عمليات الصيانة</span><b id="count">0</b></div></div></div>
-<div class="card"><h2>آخر عملية صيانة</h2><div id="latest" class="empty">لا توجد سجلات بعد</div></div>
-<div class="card"><h2>تذكير الصيانة القادمة</h2><div id="next" class="empty">أضف موعد الصيانة القادمة من صفحة سيارتي</div></div>
+<div class="card"><h2>لوحة المتابعة</h2><div class="stats">
+<div class="stat"><span class="muted">عدد السيارات</span><strong id="carCount">0</strong></div>
+<div class="stat"><span class="muted">عمليات الصيانة</span><strong id="serviceCount">0</strong></div>
+<div class="stat"><span class="muted">إجمالي المصاريف</span><strong id="totalCost">$0</strong></div>
+<div class="stat"><span class="muted">مواعيد قادمة</span><strong id="dueCount">0</strong></div>
+</div></div>
+<div class="card"><h2>مواعيد الصيانة والتنبيهات</h2><div id="reminders" class="empty">لا توجد مواعيد مسجلة حالياً</div></div>
+<div class="card"><h2>آخر أعمال الصيانة</h2><div id="recent" class="empty">أضف أول عملية صيانة لتظهر هنا</div></div>
 </section>
-<section id="car" class="hidden"><div class="card"><h2>بيانات السيارة</h2>
-<label>اسم السيارة / الموديل</label><input id="model" placeholder="مثال: Toyota Corolla">
-<div class="grid"><div><label>سنة الصنع</label><input id="year" type="number" placeholder="2015"></div><div><label>رقم اللوحة (اختياري)</label><input id="plate" placeholder="رقم اللوحة"></div></div>
-<label>رقم الهيكل (اختياري)</label><input id="vin" placeholder="رقم الهيكل">
+<section id="cars" class="hidden"><div class="card"><h2 class="tabTitle">إضافة / تعديل سيارة</h2>
+<input id="editId" type="hidden"><label>اسم السيارة والموديل</label><input id="model" placeholder="مثال: Toyota Corolla">
+<div class="grid"><div><label>سنة الصنع</label><input id="year" type="number" placeholder="2018"></div><div><label>رقم اللوحة</label><input id="plate" placeholder="اختياري"></div></div>
+<label>رقم الهيكل</label><input id="vin" placeholder="اختياري">
 <label>موعد الصيانة القادمة</label><input id="due" type="date">
-<button class="btn" id="saveCar">حفظ بيانات السيارة</button>
-<p class="muted">بيانات هذا الإصدار محفوظة محلياً على هذا الهاتف فقط. لا تشارك هاتفك مع الآخرين.</p>
-</div></section>
-<section id="add" class="hidden"><div class="card"><h2>تسجيل عملية صيانة</h2>
-<label>نوع الصيانة</label><select id="kind"><option>تغيير زيت</option><option>تبديل فلتر</option><option>فرامل</option><option>إطارات</option><option>بطارية</option><option>فحص عام</option><option>أخرى</option></select>
-<div class="grid"><div><label>التاريخ</label><input id="date" type="date"></div><div><label>عداد السيارة (كم)</label><input id="km" type="number" placeholder="مثال: 120000"></div></div>
-<label>الكلفة</label><input id="cost" type="number" step="0.01" placeholder="0.00">
-<label>ملاحظات</label><textarea id="notes" rows="3" placeholder="تفاصيل إضافية..."></textarea>
-<button class="btn" id="addRecord">حفظ الصيانة</button>
-</div></section>
-<section id="history" class="hidden"><div class="card"><h2>سجل الصيانة</h2><div id="records" class="empty">لا توجد عمليات مسجلة</div></div></section>
+<button class="btn" id="saveCar">حفظ السيارة</button><div id="carList"></div></div></section>
+<section id="service" class="hidden"><div class="card"><h2 class="tabTitle">تسجيل صيانة جديدة</h2>
+<label>السيارة</label><select id="serviceCar"></select><label>نوع الصيانة</label><select id="kind"><option>تغيير زيت المحرك</option><option>تبديل فلتر</option><option>الفرامل</option><option>الإطارات</option><option>البطارية</option><option>فحص عام</option><option>ميكانيك</option><option>كهرباء</option><option>أخرى</option></select>
+<div class="grid"><div><label>التاريخ</label><input id="sdate" type="date"></div><div><label>عداد السيارة كم</label><input id="km" type="number" placeholder="كم"></div></div>
+<label>ملاحظات</label><textarea id="snotes" rows="2" placeholder="تفاصيل العمل والقطع..."></textarea><button class="btn" id="addService">حفظ الصيانة</button>
+<div id="serviceList"></div></div></section>
+<section id="costs" class="hidden"><div class="card"><h2 class="tabTitle">مصاريف السيارة</h2>
+<label>السيارة</label><select id="costCar"></select><label>نوع المصروف</label><select id="costKind"><option>وقود</option><option>صيانة</option><option>قطع غيار</option><option>تأمين</option><option>رسوم / فحص</option><option>غسيل</option><option>أخرى</option></select>
+<div class="grid"><div><label>المبلغ بالدولار</label><input id="amount" type="number" step=".01" placeholder="0.00"></div><div><label>التاريخ</label><input id="cdate" type="date"></div></div>
+<label>ملاحظات</label><input id="cnotes" placeholder="اختياري"><button class="btn" id="addCost">حفظ المصروف</button><div id="costList"></div></div></section>
+<section id="photos" class="hidden"><div class="card"><h2 class="tabTitle">صور وفواتير السيارة</h2><label>السيارة</label><select id="photoCar"></select>
+<label>اختر صورة أو فاتورة</label><input id="photoFile" type="file" accept="image/*" capture="environment">
+<label>وصف الصورة</label><input id="photoDesc" placeholder="مثال: فاتورة تغيير الزيت">
+<button class="btn" id="addPhoto">حفظ الصورة على الهاتف</button><div id="photoList"></div>
+<p class="muted">الصور والسجلات محفوظة محلياً على هذا الجهاز. لا تحذف بيانات التطبيق قبل أخذ نسخة احتياطية.</p></div></section>
 </main>
 <script>
-const $=id=>document.getElementById(id);
-const KEY='carid_fresh_v2';
-let data=JSON.parse(localStorage.getItem(KEY)||'{"car":{},"records":[]}');
-const today=new Date().toISOString().slice(0,10);$('date').value=today;
-function save(){localStorage.setItem(KEY,JSON.stringify(data));render()}
+const $=id=>document.getElementById(id),KEY='carid_2_fresh';
+let db;try{db=JSON.parse(localStorage.getItem(KEY))||{cars:[],services:[],costs:[],photos:[]}}catch(e){db={cars:[],services:[],costs:[],photos:[]}}
+const today=new Date().toISOString().slice(0,10);$('sdate').value=today;$('cdate').value=today;
+const id=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(db));render()}catch(e){alert('مساحة التخزين ممتلئة. احذف بعض الصور وحاول مجدداً.')}}
+function carName(cid){return db.cars.find(c=>c.id===cid)?.model||'سيارة محذوفة'}
+function fillSelects(){['serviceCar','costCar','photoCar'].forEach(k=>{let old=$(k).value;$(k).innerHTML=db.cars.map(c=>'<option value="'+c.id+'">'+esc(c.model)+'</option>').join('')||'<option value="">أضف سيارة أولاً</option>';if(db.cars.some(c=>c.id===old))$(k).value=old})}
 function render(){
-$('carName').textContent=data.car.model||'غير مضافة';$('count').textContent=data.records.length;
-$('model').value=data.car.model||'';$('year').value=data.car.year||'';$('plate').value=data.car.plate||'';$('vin').value=data.car.vin||'';$('due').value=data.car.due||'';
-let sorted=[...data.records].sort((a,b)=>b.date.localeCompare(a.date));
-$('latest').innerHTML=sorted.length?recordHtml(sorted[0]):'لا توجد سجلات بعد';
-$('records').innerHTML=sorted.length?sorted.map(recordHtml).join(''):'لا توجد عمليات مسجلة';
-$('next').textContent=data.car.due?'الموعد المحدد: '+data.car.due:'لم تحدد موعداً بعد';
+$('carCount').textContent=db.cars.length;$('serviceCount').textContent=db.services.length;
+$('totalCost').textContent='$'+db.costs.reduce((n,x)=>n+(+x.amount||0),0).toFixed(2);
+let upcoming=db.cars.filter(c=>c.due);$('dueCount').textContent=upcoming.length;
+$('reminders').innerHTML=upcoming.length?upcoming.map(c=>'<div class="item"><b>'+esc(c.model)+'</b><div class="muted">موعد الصيانة: '+esc(c.due)+'</div></div>').join(''):'لا توجد مواعيد مسجلة حالياً';
+let recent=[...db.services].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,4);
+$('recent').innerHTML=recent.length?recent.map(serviceHtml).join(''):'أضف أول عملية صيانة لتظهر هنا';
+$('carList').innerHTML=db.cars.length?db.cars.map(c=>'<div class="carTile"><b>🚘 '+esc(c.model)+'</b><div class="muted">'+esc(c.year||'')+' '+esc(c.plate||'')+' · موعد الصيانة: '+esc(c.due||'غير محدد')+'</div><button class="btn alt" onclick="editCar(\''+c.id+'\')">تعديل البيانات</button><button class="btn del" onclick="removeCar(\''+c.id+'\')">حذف السيارة</button></div>').join(''):'<div class="empty">لم تضف سيارة بعد</div>';
+$('serviceList').innerHTML=[...db.services].sort((a,b)=>b.date.localeCompare(a.date)).map(serviceHtml).join('')||'<div class="empty">لا توجد عمليات صيانة</div>';
+$('costList').innerHTML=[...db.costs].sort((a,b)=>b.date.localeCompare(a.date)).map(x=>'<div class="item"><b>'+esc(x.kind)+' · $'+Number(x.amount).toFixed(2)+'</b><div class="muted">'+esc(carName(x.carId))+' · '+esc(x.date)+' '+esc(x.notes)+'</div></div>').join('')||'<div class="empty">لا توجد مصاريف مسجلة</div>';
+$('photoList').innerHTML=db.photos.map(p=>'<div class="carTile"><b>'+esc(p.desc||'صورة')+'</b><div class="muted">'+esc(carName(p.carId))+'</div><img class="photo" src="'+p.data+'"></div>').join('')||'<div class="empty">لا توجد صور محفوظة</div>';
+fillSelects();
 }
-function recordHtml(r){return '<div class="item"><b>'+esc(r.kind)+'</b><div class="muted">'+esc(r.date)+' · '+(r.km?esc(r.km)+' كم':'عداد غير محدد')+' · '+(r.cost?esc(r.cost)+' $':'الكلفة غير محددة')+'</div>'+(r.notes?'<div>'+esc(r.notes)+'</div>':'')+'</div>'}
-function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('main section').forEach(s=>s.classList.toggle('hidden',s.id!==b.dataset.tab));});
-$('saveCar').onclick=()=>{data.car={model:$('model').value.trim(),year:$('year').value,plate:$('plate').value.trim(),vin:$('vin').value.trim(),due:$('due').value};save();alert('تم حفظ بيانات السيارة')};
-$('addRecord').onclick=()=>{if(!$('date').value){alert('أدخل التاريخ');return}data.records.push({kind:$('kind').value,date:$('date').value,km:$('km').value,cost:$('cost').value,notes:$('notes').value.trim()});$('km').value='';$('cost').value='';$('notes').value='';save();alert('تم حفظ الصيانة')};
+function serviceHtml(s){return '<div class="item"><b>🔧 '+esc(s.kind)+'</b><div class="muted">'+esc(carName(s.carId))+' · '+esc(s.date)+' · '+esc(s.km||'')+' كم</div>'+esc(s.notes||'')+'</div>'}
+window.editCar=cid=>{let c=db.cars.find(x=>x.id===cid);if(!c)return;$('editId').value=c.id;$('model').value=c.model;$('year').value=c.year;$('plate').value=c.plate;$('vin').value=c.vin;$('due').value=c.due;window.scrollTo(0,0)};
+window.removeCar=cid=>{if(!confirm('حذف السيارة وسجلاتها المرتبطة؟'))return;db.cars=db.cars.filter(c=>c.id!==cid);db.services=db.services.filter(x=>x.carId!==cid);db.costs=db.costs.filter(x=>x.carId!==cid);db.photos=db.photos.filter(x=>x.carId!==cid);persist()};
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('main section').forEach(s=>s.classList.toggle('hidden',s.id!==b.dataset.tab))});
+$('saveCar').onclick=()=>{let model=$('model').value.trim();if(!model)return alert('اكتب اسم السيارة');let c={id:$('editId').value||id(),model,year:$('year').value,plate:$('plate').value.trim(),vin:$('vin').value.trim(),due:$('due').value};let i=db.cars.findIndex(x=>x.id===c.id);if(i<0)db.cars.push(c);else db.cars[i]=c;$('editId').value='';['model','year','plate','vin','due'].forEach(k=>$(k).value='');persist();alert('تم حفظ بيانات السيارة')};
+$('addService').onclick=()=>{if(!db.cars.length)return alert('أضف سيارة أولاً');db.services.push({id:id(),carId:$('serviceCar').value,kind:$('kind').value,date:$('sdate').value||today,km:$('km').value,notes:$('snotes').value});$('km').value='';$('snotes').value='';persist();alert('تم تسجيل الصيانة')};
+$('addCost').onclick=()=>{if(!db.cars.length)return alert('أضف سيارة أولاً');if(!$('amount').value)return alert('أدخل المبلغ');db.costs.push({id:id(),carId:$('costCar').value,kind:$('costKind').value,amount:$('amount').value,date:$('cdate').value||today,notes:$('cnotes').value});$('amount').value='';$('cnotes').value='';persist();alert('تم حفظ المصروف')};
+$('addPhoto').onclick=()=>{let f=$('photoFile').files[0];if(!f)return alert('اختر صورة أولاً');if(!db.cars.length)return alert('أضف سيارة أولاً');let reader=new FileReader();reader.onload=()=>{db.photos.push({id:id(),carId:$('photoCar').value,desc:$('photoDesc').value,data:reader.result});$('photoFile').value='';$('photoDesc').value='';persist();alert('تم حفظ الصورة')};reader.readAsDataURL(f)};
 render();
 </script></body></html>
