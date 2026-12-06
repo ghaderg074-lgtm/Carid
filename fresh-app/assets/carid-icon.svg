@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+<defs>
+ <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#020817"/><stop offset="1" stop-color="#071d48"/></linearGradient>
+ <linearGradient id="blue" x2="0" y2="1"><stop stop-color="#36f5ff"/><stop offset="1" stop-color="#0754ff"/></linearGradient>
+ <linearGradient id="silver" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#7c9fca"/></linearGradient>
+ <filter id="glow"><feGaussianBlur stdDeviation="7" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<rect width="512" height="512" rx="112" fill="url(#bg)"/>
+<rect x="12" y="12" width="488" height="488" rx="102" fill="none" stroke="url(#blue)" stroke-width="9"/>
+<path d="M256 43 420 104v126c0 104-65 174-164 227C157 404 92 334 92 230V104Z" fill="#06142e" stroke="url(#silver)" stroke-width="12"/>
+<path d="M256 67 397 119v109c0 86-52 146-141 194-89-48-141-108-141-194V119Z" fill="none" stroke="#087dff" stroke-width="4" opacity=".8"/>
+<g filter="url(#glow)" transform="translate(0 10)">
+ <path d="M139 247 165 195q10-19 31-19h120q21 0 31 19l26 52 24 16v48H115v-48Z" fill="#07101e" stroke="url(#blue)" stroke-width="8" stroke-linejoin="round"/>
+ <path d="m177 225 20-31q4-7 13-7h92q9 0 13 7l20 31Z" fill="#0b3671" stroke="#70eaff" stroke-width="4"/>
+ <path d="M128 259h256" stroke="#9defff" stroke-width="5"/>
+ <path d="M143 276h45m136 0h45" stroke="#27dfff" stroke-width="10" stroke-linecap="round"/>
+ <circle cx="170" cy="311" r="20" fill="#020817" stroke="#d8f8ff" stroke-width="7"/><circle cx="342" cy="311" r="20" fill="#020817" stroke="#d8f8ff" stroke-width="7"/>
+</g>
+<text x="256" y="390" font-family="Arial,sans-serif" font-size="75" font-weight="900" text-anchor="middle" fill="url(#silver)">Car<tspan fill="#13cfff">ID</tspan></text>
+<path d="M112 415 Q256 450 400 415" fill="none" stroke="url(#blue)" stroke-width="7" stroke-linecap="round"/>
+</svg>
