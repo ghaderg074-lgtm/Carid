@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#020817"/><stop offset="1" stop-color="#061d45"/></linearGradient><linearGradient id="blue" x2="0" y2="1"><stop stop-color="#35f5ff"/><stop offset="1" stop-color="#075bff"/></linearGradient><filter id="glow"><feGaussianBlur stdDeviation="7" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+<rect x="14" y="14" width="484" height="484" rx="100" fill="url(#bg)" stroke="#08cfff" stroke-width="12"/>
+<path d="M92 232 L130 151 Q145 120 181 120 H331 Q367 120 382 151 L420 232" fill="none" stroke="#d8f6ff" stroke-width="13" stroke-linecap="round" filter="url(#glow)"/>
+<path d="M104 237 Q118 215 150 215 H362 Q394 215 408 237 L431 291 Q437 310 416 310 H96 Q75 310 81 291Z" fill="#07142b" stroke="url(#blue)" stroke-width="12" filter="url(#glow)"/>
+<path d="M145 218 L171 159 H341 L367 218" fill="#0b2a57" stroke="#26dfff" stroke-width="8"/>
+<path d="M98 265 H414" stroke="#eafcff" stroke-width="8" opacity=".8"/>
+<circle cx="142" cy="311" r="25" fill="#020817" stroke="#25dfff" stroke-width="9"/><circle cx="370" cy="311" r="25" fill="#020817" stroke="#25dfff" stroke-width="9"/>
+<text x="256" y="405" text-anchor="middle" font-family="Arial,sans-serif" font-weight="900" font-size="88" fill="#f3fbff">Car<tspan fill="#12cfff">ID</tspan></text>
+<path d="M112 435 Q256 474 400 435" fill="none" stroke="#087dff" stroke-width="10" stroke-linecap="round"/>
+</svg>
