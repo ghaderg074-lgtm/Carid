@@ -1,9 +1,10 @@
-name: Build brand-new CarID APK
+name: Build CarID Google Play AAB
 on:
   push:
     branches: [main]
     paths:
       - 'fresh-app/**'
+      - 'privacy/**'
       - '.github/workflows/build-carid-fresh.yml'
   workflow_dispatch:
 permissions:
@@ -16,30 +17,31 @@ jobs:
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: '17'
+          java-version: '21'
       - uses: actions/setup-node@v4
         with:
-          node-version: '20'
-      - name: Prepare fresh app
+          node-version: '22'
+      - name: Prepare app
         run: |
           mkdir -p www
           cp fresh-app/index.html www/index.html
+          cp privacy/privacy.html www/privacy.html
           cat > package.json <<'EOF'
           {
-            "name": "carid-fresh",
+            "name": "carid-play",
             "version": "2.0.0",
             "private": true,
             "dependencies": {
-              "@capacitor/core": "^6.2.0",
-              "@capacitor/android": "^6.2.0"
+              "@capacitor/core": "^8.0.0",
+              "@capacitor/android": "^8.0.0"
             },
-            "devDependencies": { "@capacitor/cli": "^6.2.0" }
+            "devDependencies": { "@capacitor/cli": "^8.0.0" }
           }
           EOF
           cat > capacitor.config.json <<'EOF'
           {
             "appId": "com.carid.fresh",
-            "appName": "CarID جديد",
+            "appName": "CarID",
             "webDir": "www",
             "server": { "androidScheme": "https" }
           }
@@ -47,14 +49,44 @@ jobs:
           npm install
           npx cap add android
           npx cap sync android
-      - name: Build APK
+          sed -i 's/compileSdkVersion = 35/compileSdkVersion = 36/' android/variables.gradle || true
+          sed -i 's/targetSdkVersion = 35/targetSdkVersion = 36/' android/variables.gradle || true
+      - name: Create one-time upload key and sign bundle
         run: |
+          set -e
+          STORE_PASS="$(openssl rand -hex 24)"
+          KEY_PASS="$(openssl rand -hex 24)"
+          keytool -genkeypair -v -keystore carid-upload-key.jks -alias carid-upload -keyalg RSA -keysize 4096 -validity 10000 -storepass "$STORE_PASS" -keypass "$KEY_PASS" -dname "CN=CarID App, OU=Mobile, O=CarID, L=Unknown, ST=Unknown, C=LB"
+          cat >> android/app/build.gradle <<EOF
+
+          android {
+              signingConfigs {
+                  release {
+                      storeFile file("../../carid-upload-key.jks")
+                      storePassword "${STORE_PASS}"
+                      keyAlias "carid-upload"
+                      keyPassword "${KEY_PASS}"
+                  }
+              }
+              buildTypes {
+                  release {
+                      signingConfig signingConfigs.release
+                      minifyEnabled false
+                  }
+              }
+          }
+          EOF
           cd android
           chmod +x gradlew
-          ./gradlew assembleDebug
+          ./gradlew bundleRelease
+          cd ..
+          printf 'Alias: carid-upload\nStore password: %s\nKey password: %s\n' "$STORE_PASS" "$KEY_PASS" > UPLOAD-KEY-KEEP-SAFE.txt
       - uses: actions/upload-artifact@v4
         with:
-          name: CarID-Fresh-2.0-APK
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          name: CarID-2.0-Google-Play-Package
+          path: |
+            android/app/build/outputs/bundle/release/app-release.aab
+            carid-upload-key.jks
+            UPLOAD-KEY-KEEP-SAFE.txt
           if-no-files-found: error
-          retention-days: 14
+          retention-days: 30
